@@ -46,7 +46,7 @@ jobs:
       with:
         source: "build"
         user: deploy-frankriccobono
-        key: ${{ secrets.SSH_DEPLOY_KEY }}
+        key: ${{ secrets.DEPLOY_SSH_KEY }}
     - name: 📂 Sync Files
       if: github.ref == 'refs/heads/main'
       uses: SamKirkland/web-deploy@v1
