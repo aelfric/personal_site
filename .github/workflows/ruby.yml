@@ -44,7 +44,7 @@ jobs:
     - uses: aelfric/rclone-deploy@v1.0.0
       if: github.event_name == 'push'
       with:
-        source: "build"
+        source: "output"
         user: deploy-frankriccobono
         key: ${{ secrets.DEPLOY_SSH_KEY }}
     - name: 📂 Sync Files
