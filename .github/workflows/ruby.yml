@@ -41,6 +41,12 @@ jobs:
         name: crash-log
         path: crash.log
         if-no-files-found: ignore # Don't fail if no crash.log is found
+    - uses: aelfric/rclone-deploy@v1.0.0
+      if: github.event_name == 'push'
+      with:
+        source: "build"
+        user: deploy-frankriccobono
+        key: ${{ secrets.SSH_DEPLOY_KEY }}
     - name: 📂 Sync Files
       if: github.ref == 'refs/heads/main'
       uses: SamKirkland/web-deploy@v1
